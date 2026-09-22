@@ -191,7 +191,12 @@ export class ResourceService {
     const name = resource.name.toLowerCase();
     const description = resource.description?.toLowerCase() || '';
     
-    if (name.includes('hsd') || name.includes('hra') || name.includes('afrimvoe')) return 3;
+    if (
+      name.includes('hsd') ||
+      name.includes('hra') ||
+      name.includes('afrimvoe') ||
+      name.includes('advances in clinical and health sciences')
+    ) return 3;
     if (description.includes('hsd') || description.includes('hra')) return 2;
     if (resource.image && !resource.image.includes('unsplash.com')) return 1;
     
