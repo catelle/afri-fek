@@ -4,18 +4,18 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 import { Card, CardContent } from '@/components/ui/card'
-import { Github, Linkedin, Globe } from 'lucide-react'
+import { Github, Linkedin, Globe, UserRound } from 'lucide-react'
 import { CardDecorator } from './card-decoretor'
 
 
 const team = [
   {
     id: 1,
-    name: 'Dr. Amina Kone',
-    role: 'Directrice Générale',
-    description: 'Docteure en Sciences de l\'Information. Ancienne chercheuse à l\'Université de Yaoundé et consultante UNESCO.',
-     image: '/team3.jpg',
-    fallback: 'AK',
+    name: "Pr. Nko'o Samuel",
+    role: "Maître d'ouvrage (Project Owner)",
+    description: 'physician and professor emeritus of clinical radiology, co-founder of Afrimvoe Medical Services, and the current editor-in-chief of Health Research in Africa (HRA).',
+    image: '/team/pr-nkoo-samuel.jpg',
+    fallback: 'NS',
     social: {
       linkedin: '#',
       github: '#',
@@ -24,11 +24,11 @@ const team = [
   },
   {
     id: 2,
-    name: 'Prof. Kwame Asante',
-    role: 'Directeur Scientifique',
-    description: 'Professeur en Bibliométrie à l\'Université du Ghana. Expert en indexation scientifique africaine.',
-    image: '/team2.jpg',
-    fallback: 'KA',
+    name: 'Ing. Catelle Ningha',
+    role: 'Developpeur et designer logiciel',
+    description: 'Ingenieur de conception de telecomunication.',
+    image: '/team/catelle-ningha.jpg',
+    fallback: 'CN',
     social: {
       linkedin: '#',
       github: '#',
@@ -37,11 +37,11 @@ const team = [
   },
   {
     id: 3,
-    name: 'Dr. Fatima Benali',
+    name: 'Dr. Brenda Nguimgo',
     role: 'Responsable Contenu',
-    description: 'Spécialiste en documentation scientifique. Ancienne bibliothécaire à l\'Université Mohammed V.',
-    image: '/team1.jpg',
-    fallback: 'FB',
+    description: 'Agent de santé publique et éditeur scientifique.',
+    image: '/team/brenda-nguimgo.jpg',
+    fallback: 'BN',
     social: {
       linkedin: '#',
       github: '#',
@@ -49,12 +49,12 @@ const team = [
     }
    },
     {
-    id: 5,
-    name: 'Aisha Okonkwo',
-    role: 'Développeuse Backend',
-    description: 'Experte en bases de données et systèmes distribués. Ancienne développeuse chez Andela Nigeria.',
-    image: '/team4.jpg',
-    fallback: 'AO',
+    id: 4,
+    name: 'Christian Enama',
+    role: 'Àssistant',
+    description: '',
+    image: '',
+    fallback: '',
     social: {
       linkedin: '#',
       github: '#',
@@ -158,14 +158,22 @@ export function TeamSection() {
                   <div className="flex justify-center mb-4">
                     <CardDecorator>
                       <Avatar className="h-24 w-24 border shadow-lg">
-                        <AvatarImage
-                          src={member.image}
-                          alt={member.name}
-                          className="object-cover"
-                        />
-                        <AvatarFallback className="text-lg font-semibold">
-                          {member.fallback}
-                        </AvatarFallback>
+                        {member.image ? (
+                          <>
+                            <AvatarImage
+                              src={member.image}
+                              alt={member.name}
+                              className="object-cover"
+                            />
+                            <AvatarFallback className="text-lg font-semibold">
+                              {member.fallback}
+                            </AvatarFallback>
+                          </>
+                        ) : (
+                          <AvatarFallback className="bg-muted text-muted-foreground">
+                            <UserRound className="h-10 w-10" aria-hidden="true" />
+                          </AvatarFallback>
+                        )}
                       </Avatar>
                     </CardDecorator>
                   </div>
@@ -179,12 +187,14 @@ export function TeamSection() {
                   </p>
 
                   {/* Description */}
-                  <p className="text-sm text-muted-foreground mb-4 leading-relaxed">
-                    {member.description}
-                  </p>
+                  {member.description && (
+                    <p className="text-sm text-muted-foreground mb-4 leading-relaxed">
+                      {member.description}
+                    </p>
+                  )}
 
                   {/* Social Links */}
-                  <div className="flex items-center justify-center gap-3">
+                  {member.image && <div className="flex items-center justify-center gap-3">
                     <Button
                       variant="ghost"
                       size="icon"
@@ -230,7 +240,7 @@ export function TeamSection() {
                         <Globe className="h-4 w-4" />
                       </a>
                     </Button>
-                  </div>
+                  </div>}
                 </div>
               </CardContent>
             </Card>

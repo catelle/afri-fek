@@ -13,6 +13,7 @@ import {
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
+import Link from 'next/link'
 import { Map3D } from './Map3D'
 import { Image3D } from './image-3d'
 import { AfricaMap } from './Map'
@@ -175,11 +176,13 @@ export const FeaturesSection = ({ onNavigateToJournals, onNavigateToResources }:
     </ul>
 
     <div className="flex flex-col sm:flex-row gap-4 pe-4 pt-2">
-      <Button size="lg" className="cursor-pointer bg-[#4d7c0f] hover:bg-[#3f6212]">
-        <span className="flex items-center ">
-          Guide d'Utilisation
-          <ArrowRight className="ms-2 size-4" aria-hidden="true" />
-        </span>
+      <Button size="lg" className="cursor-pointer bg-[#4d7c0f] hover:bg-[#3f6212]" asChild>
+        <Link href="/guide">
+          <span className="flex items-center">
+            Guide d'Utilisation
+            <ArrowRight className="ms-2 size-4" aria-hidden="true" />
+          </span>
+        </Link>
       </Button>
 
       <Button size="lg" variant="outline" className="cursor-pointer">

@@ -179,19 +179,21 @@ if (search) {
         return true
       })
       .sort((a, b) => {
-        // Priority for specific ISSN combinations
-        const aPriority = (
-          (String(a.issnOnline || '').trim() === '2309-6535' && String(a.issnPrint || '').trim() === '1684-2782') ||
-          (String(a.issnOnline || '').trim() === '3006-4090' && String(a.issnPrint || '').trim() === '3006-4104')
-        )
-        const bPriority = (
-          (String(b.issnOnline || '').trim() === '2309-6535' && String(b.issnPrint || '').trim() === '1684-2782') ||
-          (String(b.issnOnline || '').trim() === '3006-4090' && String(b.issnPrint || '').trim() === '3006-4104')
-        )
-        
-        // Priority ALWAYS takes precedence
-        if (aPriority && !bPriority) return -1
-        if (!aPriority && bPriority) return 1
+        const getJournalPriority = (resource: Resource) => {
+          const onlineIssn = String(resource.issnOnline || '').trim()
+          const printIssn = String(resource.issnPrint || '').trim()
+          if (onlineIssn === '2309-6535' && printIssn === '1684-2782') return 0 // HSD
+          if (onlineIssn === '3006-4090' && printIssn === '3006-4104') return 1 // HRA
+
+          const title = String(resource.resourceTitle || resource.name || '').toLowerCase()
+          if (title.includes('advances in clinical and health sciences')) return 2
+          return Number.POSITIVE_INFINITY
+        }
+
+        // Keep HSD, HRA, and Advances in Clinical and Health Sciences in positions 1–3.
+        const aPriority = getJournalPriority(a)
+        const bPriority = getJournalPriority(b)
+        if (aPriority !== bPriority) return aPriority - bPriority
         
         // If there's a search term, prioritize relevance
         if (search) {
