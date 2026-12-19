@@ -14,7 +14,7 @@ const team = [
     name: "Pr. Nko'o Samuel",
     role: "Maître d'ouvrage (Project Owner)",
     description: 'physician and professor emeritus of clinical radiology, co-founder of Afrimvoe Medical Services, and the current editor-in-chief of Health Research in Africa (HRA).',
-    image: '/team/pr-nkoo-samuel.jpg',
+    image: '/prNkoo.jpeg',
     fallback: 'NS',
     social: {
       linkedin: '#',
@@ -27,7 +27,7 @@ const team = [
     name: 'Ing. Catelle Ningha',
     role: 'Developpeur et designer logiciel',
     description: 'Ingenieur de conception de telecomunication.',
-    image: '/team/catelle-ningha.jpg',
+    image: '/catelle.jpeg',
     fallback: 'CN',
     social: {
       linkedin: '#',
@@ -40,7 +40,7 @@ const team = [
     name: 'Dr. Brenda Nguimgo',
     role: 'Responsable Contenu',
     description: 'Agent de santé publique et éditeur scientifique.',
-    image: '/team/brenda-nguimgo.jpg',
+    image: '/bren.jpeg',
     fallback: 'BN',
     social: {
       linkedin: '#',
